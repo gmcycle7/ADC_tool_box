@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADC/DAC Analysis Toolbox - Documentation</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     Sidebar / Table of Contents
+     ============================================================ -->
+<aside class="sidebar">
+  <div class="sidebar-title">
+    ADC/DAC Analysis Toolbox
+    <small>v1.0 Documentation</small>
+  </div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#quickstart">Quick Start</a>
+    <a href="#architecture">Project Architecture</a>
+    <a href="#data-import">Data Import</a>
+    <a href="#time-domain">Time Domain Analysis</a>
+    <a href="#fft-dynamic">FFT / Dynamic Analysis</a>
+    <a href="#fft-dynamic" class="sub">Windowing</a>
+    <a href="#fft-formulas" class="sub">Formulas</a>
+    <a href="#adc-static">ADC Static Analysis</a>
+    <a href="#adc-static" class="sub">DNL / INL</a>
+    <a href="#adc-missing" class="sub">Missing Codes</a>
+    <a href="#dac-analysis">DAC Analysis</a>
+    <a href="#noise">Noise Analysis</a>
+    <a href="#jitter">Jitter Analysis</a>
+    <a href="#curve-fit">Curve Fitting</a>
+    <a href="#preprocess">Preprocessing</a>
+    <a href="#report">Report Export</a>
+    <a href="#demo-gen">Demo Generators</a>
+    <a href="#conventions">Industry Conventions</a>
+    <a href="#extending">Extending the Toolbox</a>
+    <a href="#keyboard">Keyboard Shortcuts</a>
+  </nav>
+</aside>
+
+<!-- ============================================================
+     Main Content
+     ============================================================ -->
+<div class="main-content">
+
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <h1>ADC/DAC Analysis Toolbox</h1>
+    <p>Professional desktop GUI toolbox for analog / mixed-signal IC engineers.<br>
+       Spectral analysis, linearity testing, noise & jitter characterization — all in one tool.</p>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="overview">
+    <h2>Overview</h2>
+    <p>This toolbox provides a complete set of analysis tools commonly used by ADC, DAC, and mixed-signal design & test engineers. Import your waveform data (or generate synthetic test signals), run analysis, view results with interactive plots, and export reports.</p>
+
+    <div class="feature-grid">
+      <div class="feature-item">
+        <h4>FFT / Dynamic</h4>
+        <p>SNR, THD, SINAD, SFDR, ENOB with harmonic markers and windowing options.</p>
+      </div>
+      <div class="feature-item">
+        <h4>ADC Static</h4>
+        <p>DNL, INL (endpoint & best-fit), code histogram, missing code detection.</p>
+      </div>
+      <div class="feature-item">
+        <h4>DAC Analysis</h4>
+        <p>Transfer curve, DNL/INL, monotonicity check, gain & offset error.</p>
+      </div>
+      <div class="feature-item">
+        <h4>Noise Analysis</h4>
+        <p>PSD estimation, integrated noise, 1/f corner frequency, noise density.</p>
+      </div>
+      <div class="feature-item">
+        <h4>Jitter Analysis</h4>
+        <p>Period jitter, cycle-to-cycle, TIE, histograms — from zero-crossing detection.</p>
+      </div>
+      <div class="feature-item">
+        <h4>Data Processing</h4>
+        <p>Import CSV/TXT/Excel, detrend, filter, resample, normalize, crop, export.</p>
+      </div>
+    </div>
+
+    <table>
+      <tr><th>Tab</th><th>Description</th><th>Key Outputs</th></tr>
+      <tr><td>Home</td><td>Quick-start guide, dataset overview</td><td>Navigation links</td></tr>
+      <tr><td>Import</td><td>Load data files, set metadata</td><td>DataSet object</td></tr>
+      <tr><td>Time Domain</td><td>Waveform, histogram, basic stats</td><td>RMS, P2P, slew rate</td></tr>
+      <tr><td>FFT / Dynamic</td><td>FFT spectrum, dynamic performance</td><td>SNR, THD, SINAD, SFDR, ENOB</td></tr>
+      <tr><td>ADC Static</td><td>Code density, linearity</td><td>DNL, INL, missing codes</td></tr>
+      <tr><td>DAC Analysis</td><td>Transfer curve, linearity</td><td>DNL, INL, monotonicity</td></tr>
+      <tr><td>Noise</td><td>PSD, noise floor</td><td>RMS noise, 1/f corner</td></tr>
+      <tr><td>Jitter</td><td>Timing analysis</td><td>Period jitter, TIE</td></tr>
+      <tr><td>Curve Fit</td><td>Regression analysis</td><td>Slope, R&sup2;, residuals</td></tr>
+      <tr><td>Preprocess</td><td>Signal conditioning</td><td>Processed dataset</td></tr>
+      <tr><td>Report</td><td>Export results</td><td>HTML / CSV / PNG</td></tr>
+    </table>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="quickstart">
+    <h2>Quick Start</h2>
+
+    <h3>Installation</h3>
+    <pre><code>pip install -r requirements.txt
+python main.py</code></pre>
+
+    <h3>First Steps</h3>
+    <ol class="steps">
+      <li><strong>Launch the application</strong> — run <code>python main.py</code> in the project root directory.</li>
+      <li><strong>Load data</strong> — click <strong>Tools &gt; Generate Demo Data</strong> to load 4 built-in demo datasets, or go to the <strong>Import</strong> tab to load your own CSV/TXT/Excel file.</li>
+      <li><strong>Set metadata</strong> — specify sampling rate (fs), ADC/DAC bits, full-scale range, and input tone frequency in the Import tab.</li>
+      <li><strong>Run analysis</strong> — switch to any analysis tab (e.g., FFT / Dynamic), select a dataset from the dropdown, configure parameters, and click <strong>Analyze</strong>.</li>
+      <li><strong>View results</strong> — plots appear in the centre panel; numeric metrics on the right panel; log messages at the bottom.</li>
+      <li><strong>Export</strong> — go to the <strong>Report</strong> tab to generate an HTML report, CSV metrics file, or save figures as PNG.</li>
+    </ol>
+
+    <h3>Generate Test Data</h3>
+    <p>A standalone script is also provided to create 15 test CSV files:</p>
+    <pre><code>python generate_test_data.py</code></pre>
+    <p>Files are saved in <code>test_data/</code> and can be loaded via the Import tab.</p>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="architecture">
+    <h2>Project Architecture</h2>
+
+    <pre><code>ADC_tool_box/
+├── main.py                    # Entry point
+├── core/
+│   ├── data_model.py          # DataSet & AnalysisResult dataclasses
+│   └── config.py              # Global defaults, colors, styles
+├── analysis/
+│   ├── fft_analysis.py        # FFT, SNR, THD, SINAD, SFDR, ENOB
+│   ├── time_domain.py         # Waveform statistics
+│   ├── adc_static.py          # ADC DNL/INL, histogram
+│   ├── dac_analysis.py        # DAC linearity, monotonicity
+│   ├── noise_analysis.py      # PSD, integrated noise, 1/f
+│   ├── jitter_analysis.py     # Zero-crossing jitter, TIE
+│   ├── curve_fitting.py       # Linear / polynomial regression
+│   └── preprocessing.py       # Signal conditioning
+├── gui/
+│   ├── main_window.py         # Main window (tab container)
+│   ├── widgets/               # Reusable widgets
+│   │   ├── plot_widget.py     # Matplotlib canvas + toolbar
+│   │   ├── data_table.py      # Preview table
+│   │   └── log_console.py     # Message console
+│   └── tabs/                  # One file per tab
+├── io/
+│   ├── data_import.py         # CSV / TXT / Excel reader
+│   └── data_export.py         # CSV / PNG writer
+├── demo/
+│   └── generators.py          # Synthetic signal generators
+└── reports/
+    └── report_generator.py    # HTML report builder</code></pre>
+
+    <div class="card">
+      <h3>Design Principles</h3>
+      <ul>
+        <li><strong>Separation of concerns</strong> — analysis engines (<code>analysis/</code>) have zero GUI dependencies. Each function takes a <code>DataSet</code> and returns an <code>AnalysisResult</code>.</li>
+        <li><strong>Shared dataset store</strong> — <code>MainWindow.datasets</code> is a dict shared by all tabs. When a dataset is added, every tab's combo box is refreshed.</li>
+        <li><strong>Consistent data flow</strong> — <em>Import &rarr; DataSet &rarr; Analysis Function &rarr; AnalysisResult &rarr; GUI display &rarr; Report export</em>.</li>
+      </ul>
+    </div>
+
+    <h3>Core Data Types</h3>
+
+    <h4>DataSet</h4>
+    <p>Central container for raw waveform data with metadata.</p>
+    <pre><code>@dataclass
+class DataSet:
+    name: str              # Display name
+    data: np.ndarray       # 1-D array of sample values
+    time: np.ndarray       # Time axis (auto-generated from fs if None)
+    fs: float = 1e6        # Sampling rate (Hz)
+    nbits: int = 12        # ADC/DAC resolution
+    full_scale: float = 2.0  # Full-scale range (peak-to-peak)
+    tone_freq: float = 0.0   # Expected input tone (Hz)
+    window_type: str = "hann"
+    ...</code></pre>
+
+    <h4>AnalysisResult</h4>
+    <p>Container for all analysis outputs.</p>
+    <pre><code>@dataclass
+class AnalysisResult:
+    name: str                  # e.g., "FFT Analysis"
+    metrics: dict              # {"SNR_dB": 72.3, "ENOB": 11.7, ...}
+    plots_data: dict           # Data arrays for plot regeneration
+    formulas: dict             # {"SNR_dB": "10*log10(Ps/Pn)", ...}
+    settings: dict             # Parameters used
+    timestamp: str</code></pre>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="data-import">
+    <h2>Data Import</h2>
+    <p>The Import tab supports multiple file formats and column layouts.</p>
+
+    <h3>Supported Formats</h3>
+    <table>
+      <tr><th>Format</th><th>Extensions</th><th>Notes</th></tr>
+      <tr><td>CSV</td><td>.csv</td><td>Auto-detect delimiter (comma, tab, semicolon)</td></tr>
+      <tr><td>Text</td><td>.txt, .dat, .tsv</td><td>Space / tab delimited</td></tr>
+      <tr><td>Excel</td><td>.xlsx, .xls</td><td>First sheet, requires openpyxl</td></tr>
+    </table>
+
+    <h3>Column Layouts</h3>
+    <ul>
+      <li><strong>Single column</strong> — values only. Time axis is generated from the sampling rate.</li>
+      <li><strong>Two columns</strong> — time + value. Sampling rate is inferred from the time step.</li>
+    </ul>
+
+    <h3>Metadata Settings</h3>
+    <p>After loading a file, configure these parameters in the Import tab:</p>
+    <table>
+      <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+      <tr><td>Sampling Rate (fs)</td><td>1 MHz</td><td>Sample rate in Hz</td></tr>
+      <tr><td>Number of Bits</td><td>12</td><td>ADC / DAC resolution</td></tr>
+      <tr><td>Full Scale Range</td><td>2.0 V</td><td>Peak-to-peak full scale</td></tr>
+      <tr><td>Tone Frequency</td><td>0 (auto)</td><td>Expected input sine frequency</td></tr>
+      <tr><td>Window Type</td><td>Hann</td><td>Default FFT window</td></tr>
+      <tr><td>Differential</td><td>No</td><td>Differential / single-ended flag</td></tr>
+    </table>
+
+    <div class="callout callout-info">
+      <strong>Tip</strong>
+      Each analysis tab also has "Generate Demo" buttons that create synthetic test data — useful for quickly exploring the toolbox without needing real data files.
+    </div>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="time-domain">
+    <h2>Time Domain Analysis</h2>
+    <p>The Time Domain tab provides basic waveform visualization and statistics.</p>
+
+    <div class="figure-container">
+      <img class="zoomable" src="images/fig_time_domain.png" alt="Time domain analysis">
+      <div class="figure-caption">Figure 1 — Time-domain waveform (top) and amplitude histogram (bottom) of a sine wave. Horizontal lines show mean, max, and min values.</div>
+    </div>
+
+    <h3>Computed Metrics</h3>
+    <table>
+      <tr><th>Metric</th><th>Formula</th><th>Description</th></tr>
+      <tr><td>RMS</td><td><code>sqrt(mean(x&sup2;))</code></td><td>Root mean square amplitude</td></tr>
+      <tr><td>Peak-to-Peak</td><td><code>max(x) - min(x)</code></td><td>Full signal swing</td></tr>
+      <tr><td>Crest Factor</td><td><code>peak / RMS</code></td><td>Peak-to-RMS ratio (dB)</td></tr>
+      <tr><td>Zero Crossings</td><td>Count of sign changes</td><td>Rough frequency indicator</td></tr>
+      <tr><td>Slew Rate</td><td><code>max(|dx/dt|)</code></td><td>Maximum rate of change (V/s)</td></tr>
+      <tr><td>Clipping</td><td>Values near &plusmn; full-scale</td><td>Saturation detection</td></tr>
+    </table>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="fft-dynamic">
+    <h2>FFT / Dynamic Analysis</h2>
+    <p>This is the core analysis module. It computes the FFT spectrum and all standard ADC/DAC dynamic performance metrics.</p>
+
+    <div class="figure-container">
+      <img class="zoomable" src="images/fig_fft_spectrum.png" alt="FFT spectrum with metrics">
+      <div class="figure-caption">Figure 2 — FFT spectrum of a 12-bit ADC output. The fundamental (red), harmonics H2-H5 (orange), and noise floor (dashed green) are marked. Key metrics (SNR, THD, SINAD, SFDR, ENOB) are shown in the annotation box.</div>
+    </div>
+
+    <h3>Analysis Flow</h3>
+    <ol class="steps">
+      <li><strong>Windowing</strong> — apply the selected window function (Hann, Blackman, etc.) to the time-domain data.</li>
+      <li><strong>FFT</strong> — compute <code>X = FFT(windowed_data) / N</code>, then take the single-sided amplitude spectrum.</li>
+      <li><strong>Coherent gain correction</strong> — divide by the window's coherent gain to recover true amplitudes.</li>
+      <li><strong>Fundamental detection</strong> — find the largest peak (excluding DC bins), or search near the user-specified tone frequency.</li>
+      <li><strong>Harmonic detection</strong> — locate harmonics at <code>k &times; f_fundamental</code>. Aliased harmonics (folded beyond Nyquist) are handled correctly.</li>
+      <li><strong>Power accounting</strong> — sum power in fundamental bins, harmonic bins, and noise bins (everything else).</li>
+      <li><strong>Metrics</strong> — compute SNR, THD, SINAD, SFDR, ENOB from power ratios.</li>
+    </ol>
+
+    <h3 id="fft-formulas">Formulas</h3>
+
+    <div class="formula-block">
+      <strong>SNR</strong> (Signal-to-Noise Ratio)<br>
+      SNR = 10 &middot; log<sub>10</sub>(P<sub>signal</sub> / P<sub>noise</sub>)&nbsp;&nbsp;[dB]<br><br>
+
+      <strong>THD</strong> (Total Harmonic Distortion)<br>
+      THD = 10 &middot; log<sub>10</sub>(P<sub>harmonics</sub> / P<sub>signal</sub>)&nbsp;&nbsp;[dB]<br><br>
+
+      <strong>SINAD</strong> (Signal-to-Noise-and-Distortion = SNDR)<br>
+      SINAD = 10 &middot; log<sub>10</sub>(P<sub>signal</sub> / (P<sub>noise</sub> + P<sub>harmonics</sub>))&nbsp;&nbsp;[dB]<br><br>
+
+      <strong>SFDR</strong> (Spurious-Free Dynamic Range)<br>
+      SFDR = 20 &middot; log<sub>10</sub>(V<sub>fundamental</sub> / V<sub>largest_spur</sub>)&nbsp;&nbsp;[dBc]<br><br>
+
+      <strong>ENOB</strong> (Effective Number of Bits)<br>
+      ENOB = (SINAD &minus; 1.76) / 6.02&nbsp;&nbsp;[bits]<br><br>
+
+      <strong>dBFS</strong> (decibels relative to Full Scale)<br>
+      V<sub>FS,rms</sub> = (full_scale / 2) / &radic;2<br>
+      dBFS = 20 &middot; log<sub>10</sub>(V / V<sub>FS,rms</sub>)
+    </div>
+
+    <h3>Windowing Comparison</h3>
+    <p>The choice of window function significantly affects spectral leakage and metric accuracy. Below is the same signal analyzed with four different windows:</p>
+
+    <div class="figure-container">
+      <img class="zoomable" src="images/fig_fft_windows.png" alt="Window function comparison">
+      <div class="figure-caption">Figure 3 — FFT spectrum of the same signal with Rectangular, Hann, Blackman, and Flat-top windows. Note how spectral leakage and ENOB vary with window choice.</div>
+    </div>
+
+    <div class="callout callout-warning">
+      <strong>Note on Coherent Sampling</strong>
+      The rectangular window gives the best results <strong>only</strong> when the input frequency is exactly on an FFT bin (coherent sampling: f<sub>in</sub> = k &middot; f<sub>s</sub> / N). For non-coherent sampling, always use a window like Hann or Blackman.
+    </div>
+
+    <h3>FFT Parameter Guide</h3>
+    <table>
+      <tr><th>Parameter</th><th>Default</th><th>Guidance</th></tr>
+      <tr><td>Window Type</td><td>Hann</td><td>General-purpose. Use Blackman for better sidelobe rejection, Flat-top for amplitude accuracy.</td></tr>
+      <tr><td>Num Harmonics</td><td>7</td><td>Typically 5-10 for ADC testing. IEEE Std 1241 uses up to 10.</td></tr>
+      <tr><td>Exclude DC Bins</td><td>5</td><td>Bins around DC to exclude. Increase if there's a large DC component.</td></tr>
+      <tr><td>Tone Freq Hint</td><td>0 (auto)</td><td>Set this if auto-detection picks the wrong peak.</td></tr>
+    </table>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="adc-static">
+    <h2>ADC Static Analysis</h2>
+    <p>Static linearity testing measures how well an ADC's transfer function matches the ideal straight line. The standard approach uses a <strong>code density test</strong> (histogram method).</p>
+
+    <div class="figure-container">
+      <img class="zoomable" src="images/fig_adc_static.png" alt="ADC static analysis - DNL/INL">
+      <div class="figure-caption">Figure 4 — ADC static analysis: code histogram (top), DNL (middle), and INL (bottom). Reference lines at &plusmn;0.5 LSB and &plusmn;1.0 LSB are shown.</div>
+    </div>
+
+    <h3>DNL (Differential Non-Linearity)</h3>
+    <div class="formula-block">
+      <strong>Ramp input:</strong><br>
+      DNL[k] = H[k] / H<sub>ideal</sub> &minus; 1&nbsp;&nbsp;[LSB]<br>
+      where H<sub>ideal</sub> = N / 2<sup>nbits</sup><br><br>
+
+      <strong>Sine input (code density test):</strong><br>
+      H<sub>expected</sub>[k] = (N / &pi;) &middot; (arcsin((k+1 &minus; mid) / A) &minus; arcsin((k &minus; mid) / A))<br>
+      DNL[k] = H[k] / H<sub>expected</sub>[k] &minus; 1
+    </div>
+
+    <h3>INL (Integral Non-Linearity)</h3>
+    <div class="formula-block">
+      <strong>Endpoint method:</strong><br>
+      INL = cumsum(DNL) with endpoint-to-endpoint linear trend removed<br><br>
+
+      <strong>Best-fit method:</strong><br>
+      INL = deviation of transition levels from least-squares best-fit line<br><br>
+
+      <em>Note: Best-fit INL typically gives tighter numbers than endpoint INL. Most datasheets specify which method is used.</em>
+    </div>
+
+    <h3>Other Static Metrics</h3>
+    <table>
+      <tr><th>Metric</th><th>Definition</th></tr>
+      <tr><td>Offset Error</td><td>Deviation of the first transition from ideal (in LSB)</td></tr>
+      <tr><td>Gain Error</td><td>Deviation of the last transition from ideal (in LSB)</td></tr>
+      <tr><td>Missing Codes</td><td>Codes where histogram count = 0 (or DNL &lt; &minus;0.9 LSB)</td></tr>
+    </table>
+
+    <h3 id="adc-missing">Missing Code Detection</h3>
+    <div class="figure-container">
+      <img class="zoomable" src="images/fig_adc_missing_codes.png" alt="ADC with missing codes">
+      <div class="figure-caption">Figure 5 — ADC analysis with intentionally injected missing codes (highlighted in red). Missing codes appear as DNL = &minus;1.0 LSB and cause INL steps.</div>
+    </div>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="dac-analysis">
+    <h2>DAC Analysis</h2>
+    <p>DAC linearity testing compares the measured output voltage at each code to the ideal straight-line transfer curve.</p>
+
+    <div class="figure-container">
+      <img class="zoomable" src="images/fig_dac_transfer.png" alt="DAC transfer curve analysis">
+      <div class="figure-caption">Figure 6 — DAC transfer curve with ideal overlay (top), DNL (middle), and INL (bottom). Non-monotonic points are marked in red.</div>
+    </div>
+
+    <h3>Formulas</h3>
+    <div class="formula-block">
+      <strong>Ideal step size:</strong><br>
+      LSB = (V<sub>last</sub> &minus; V<sub>first</sub>) / (2<sup>nbits</sup> &minus; 1)<br><br>
+
+      <strong>DNL:</strong><br>
+      DNL[k] = (V[k+1] &minus; V[k]) / LSB &minus; 1&nbsp;&nbsp;[LSB]<br><br>
+
+      <strong>Monotonicity:</strong><br>
+      Violated when V[k+1] &le; V[k] for any code k<br><br>
+
+      <strong>INL (endpoint):</strong><br>
+      INL[k] = V<sub>actual</sub>[k] &minus; V<sub>ideal</sub>[k]&nbsp;&nbsp;(normalized to LSB)
+    </div>
+
+    <h3>Key Metrics</h3>
+    <table>
+      <tr><th>Metric</th><th>Spec Limit (typical)</th></tr>
+      <tr><td>Max |DNL|</td><td>&lt; &plusmn;1.0 LSB (no missing codes)</td></tr>
+      <tr><td>Max |INL|</td><td>&lt; &plusmn;1.0 LSB (varies by application)</td></tr>
+      <tr><td>Monotonicity</td><td>Required for most applications</td></tr>
+      <tr><td>Gain Error</td><td>Typically &lt; &plusmn;1 % FSR</td></tr>
+    </table>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="noise">
+    <h2>Noise Analysis</h2>
+    <p>Characterize input-referred or output-referred noise by analyzing a captured noise waveform.</p>
+
+    <div class="figure-container">
+      <img class="zoomable" src="images/fig_noise_psd.png" alt="Noise PSD analysis">
+      <div class="figure-caption">Figure 7 — Noise power spectral density (PSD) in log-log scale. The 1/f region, white noise floor, and 1/f corner frequency are identified.</div>
+    </div>
+
+    <h3>Formulas</h3>
+    <div class="formula-block">
+      <strong>RMS Noise:</strong><br>
+      V<sub>n,rms</sub> = std(x)&nbsp;&nbsp;(after DC removal)<br><br>
+
+      <strong>PSD:</strong><br>
+      Computed via Welch method (averaged periodogram)<br><br>
+
+      <strong>Integrated Noise:</strong><br>
+      V<sub>n,int</sub> = &radic;(&int;<sub>f<sub>L</sub></sub><sup>f<sub>H</sub></sup> S(f) df)<br><br>
+
+      <strong>Noise Spectral Density:</strong><br>
+      e<sub>n</sub> = &radic;(S(f))&nbsp;&nbsp;[V/&radic;Hz]<br><br>
+
+      <strong>1/f Corner Frequency:</strong><br>
+      Frequency where 1/f noise PSD equals the white noise floor
+    </div>
+
+    <div class="callout callout-info">
+      <strong>Bandwidth Integration</strong>
+      You can specify low and high frequency limits to integrate noise only within a specific bandwidth of interest — useful for matching a system's signal bandwidth.
+    </div>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="jitter">
+    <h2>Jitter Analysis</h2>
+    <p>Timing analysis based on zero-crossing (or threshold-crossing) detection. Useful for characterizing clock jitter, aperture jitter, or any periodic signal's timing uncertainty.</p>
+
+    <div class="figure-container">
+      <img class="zoomable" src="images/fig_jitter.png" alt="Jitter analysis">
+      <div class="figure-caption">Figure 8 — Jitter analysis: TIE (time interval error) vs. crossing index (top), period histogram (middle), and instantaneous period vs. crossing index (bottom).</div>
+    </div>
+
+    <h3>Formulas</h3>
+    <div class="formula-block">
+      <strong>Zero-crossing interpolation:</strong><br>
+      t<sub>cross</sub> = t[i] + (threshold &minus; x[i]) / (x[i+1] &minus; x[i]) &middot; &Delta;t<br><br>
+
+      <strong>Period Jitter:</strong><br>
+      &sigma;<sub>period</sub> = std(T<sub>1</sub>, T<sub>2</sub>, ..., T<sub>N</sub>)<br><br>
+
+      <strong>Cycle-to-Cycle Jitter:</strong><br>
+      &sigma;<sub>c2c</sub> = std(T<sub>k+1</sub> &minus; T<sub>k</sub>)<br><br>
+
+      <strong>TIE (Time Interval Error):</strong><br>
+      TIE[n] = t<sub>actual</sub>[n] &minus; (t<sub>0</sub> + n &middot; T<sub>mean</sub>)
+    </div>
+
+    <table>
+      <tr><th>Metric</th><th>Description</th></tr>
+      <tr><td>Period Jitter RMS</td><td>Standard deviation of measured periods</td></tr>
+      <tr><td>Period Jitter P-P</td><td>max(period) &minus; min(period)</td></tr>
+      <tr><td>C2C Jitter RMS</td><td>Standard deviation of consecutive period differences</td></tr>
+      <tr><td>TIE RMS</td><td>RMS of accumulated timing error</td></tr>
+      <tr><td>TIE P-P</td><td>Peak-to-peak of accumulated timing error</td></tr>
+    </table>
+
+    <div class="callout callout-warning">
+      <strong>Minimum Data Requirement</strong>
+      Reliable jitter statistics require at least 100+ periods. The toolbox will display a warning if fewer than 10 crossings are found.
+    </div>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="curve-fit">
+    <h2>Curve Fitting</h2>
+    <p>Fit measured data to a linear or polynomial model. Useful for characterizing transfer functions, checking linearity, or estimating slope/gain.</p>
+
+    <div class="figure-container">
+      <img class="zoomable" src="images/fig_curve_fit.png" alt="Curve fitting analysis">
+      <div class="figure-caption">Figure 9 — Linear regression: data with best-fit line (top), and residual error (bottom). Key metrics (slope, intercept, R&sup2;, residual RMS) are annotated.</div>
+    </div>
+
+    <h3>Available Fit Types</h3>
+    <table>
+      <tr><th>Type</th><th>Model</th><th>Use Case</th></tr>
+      <tr><td>Linear</td><td>y = ax + b</td><td>Gain/offset measurement, linearity check</td></tr>
+      <tr><td>Polynomial</td><td>y = a<sub>n</sub>x<sup>n</sup> + ... + a<sub>0</sub></td><td>Higher-order non-linearity, transfer curve modeling</td></tr>
+    </table>
+
+    <h3>Output Metrics</h3>
+    <ul>
+      <li><strong>Slope / Intercept</strong> — linear fit coefficients</li>
+      <li><strong>R&sup2;</strong> — coefficient of determination (1.0 = perfect fit)</li>
+      <li><strong>Residual RMS</strong> — root-mean-square of fit error</li>
+      <li><strong>Max Residual</strong> — worst-case deviation from the fit line</li>
+    </ul>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="preprocess">
+    <h2>Preprocessing</h2>
+    <p>Apply signal conditioning to the dataset before analysis. Processed data can be saved as a new dataset.</p>
+
+    <div class="figure-container">
+      <img class="zoomable" src="images/fig_preprocessing.png" alt="Preprocessing comparison">
+      <div class="figure-caption">Figure 10 — Preprocessing comparison: original signal (top-left), DC removed (top-right), moving average smoothing (bottom-left), and linear detrend (bottom-right).</div>
+    </div>
+
+    <h3>Available Operations</h3>
+    <table>
+      <tr><th>Operation</th><th>Description</th><th>Parameters</th></tr>
+      <tr><td>Remove Mean</td><td>Subtract the mean value (AC coupling)</td><td>None</td></tr>
+      <tr><td>Detrend</td><td>Remove linear trend</td><td>None</td></tr>
+      <tr><td>Moving Average</td><td>Sliding-window mean filter</td><td>Window size</td></tr>
+      <tr><td>FIR Smooth</td><td>Zero-phase FIR low-pass filter</td><td>Num taps, cutoff ratio</td></tr>
+      <tr><td>Normalize</td><td>Scale to &plusmn; full-scale range</td><td>Full-scale value</td></tr>
+      <tr><td>Crop</td><td>Extract a sub-range</td><td>Start / end index</td></tr>
+      <tr><td>Resample</td><td>Change the sampling rate</td><td>Target fs</td></tr>
+    </table>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="report">
+    <h2>Report Export</h2>
+    <p>Generate professional analysis reports with a single click.</p>
+
+    <h3>Output Formats</h3>
+    <table>
+      <tr><th>Format</th><th>Contents</th></tr>
+      <tr><td>HTML</td><td>Self-contained report with embedded figures (base64), metric tables, settings, and timestamp</td></tr>
+      <tr><td>CSV</td><td>Per-analysis metric tables (one CSV per analysis result)</td></tr>
+      <tr><td>PNG</td><td>All analysis figures saved as individual high-resolution images</td></tr>
+    </table>
+
+    <div class="callout callout-success">
+      <strong>Self-contained HTML</strong>
+      The HTML report embeds all figures as base64 images, so the single .html file can be shared without any external dependencies.
+    </div>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="demo-gen">
+    <h2>Demo / Synthetic Generators</h2>
+    <p>Built-in signal generators for testing and demonstrations.</p>
+
+    <div class="figure-container">
+      <img class="zoomable" src="images/fig_sine_generator.png" alt="Synthetic signal examples">
+      <div class="figure-caption">Figure 11 — Examples of synthetic signals: clean sine (top-left), noisy sine (top-right), quantized ADC output (bottom-left), and clock with jitter (bottom-right).</div>
+    </div>
+
+    <h3>Available Generators</h3>
+    <table>
+      <tr><th>Generator</th><th>Description</th><th>Key Parameters</th></tr>
+      <tr><td><code>generate_sine_wave</code></td><td>Sine with optional noise, harmonics, quantization</td><td>fs, freq, amplitude, noise_rms, nbits</td></tr>
+      <tr><td><code>generate_adc_output</code></td><td>Realistic ADC output (integer codes)</td><td>fs, freq, nbits, noise_lsb, num_harmonics</td></tr>
+      <tr><td><code>generate_adc_ramp_codes</code></td><td>Ramp test codes for static analysis</td><td>nbits, samples_per_code, missing_codes</td></tr>
+      <tr><td><code>generate_dac_transfer</code></td><td>DAC code-to-voltage transfer data</td><td>nbits, gain_error, dnl_rms, inl_shape</td></tr>
+      <tr><td><code>generate_noise_signal</code></td><td>White + 1/f noise</td><td>fs, white_noise_rms, flicker_corner</td></tr>
+      <tr><td><code>generate_clock_signal</code></td><td>Clock with Gaussian jitter</td><td>fs, freq, jitter_rms_ps</td></tr>
+    </table>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="conventions">
+    <h2>Industry Conventions & Notes</h2>
+
+    <div class="card">
+      <h3>dBFS Definition</h3>
+      <p>This toolbox defines 0 dBFS as the RMS amplitude of a full-scale sine wave:</p>
+      <div class="formula-block">
+        V<sub>FS,rms</sub> = (full_scale / 2) / &radic;2<br>
+        dBFS = 20 &middot; log<sub>10</sub>(V / V<sub>FS,rms</sub>)
+      </div>
+      <p>A full-scale sine wave reads 0 dBFS. A signal at half amplitude reads &minus;6.02 dBFS.</p>
+    </div>
+
+    <div class="card">
+      <h3>Endpoint vs. Best-Fit INL</h3>
+      <p><strong>Endpoint:</strong> INL is measured relative to a line connecting the first and last transition levels. This is the more conservative specification.</p>
+      <p><strong>Best-fit:</strong> INL is measured relative to a least-squares fit to all transition levels. This generally gives smaller numbers and is sometimes used in datasheets to look better.</p>
+      <p>Always check which definition is used when comparing datasheets.</p>
+    </div>
+
+    <div class="card">
+      <h3>Harmonic Aliasing</h3>
+      <p>When a harmonic frequency exceeds the Nyquist frequency (f<sub>s</sub>/2), it "folds back" into the first Nyquist zone. The toolbox correctly handles this:</p>
+      <div class="formula-block">
+        f<sub>aliased</sub> = |f<sub>harmonic</sub> mod f<sub>s</sub>|<br>
+        If f<sub>aliased</sub> &gt; f<sub>s</sub>/2: f<sub>aliased</sub> = f<sub>s</sub> &minus; f<sub>aliased</sub>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Coherent Sampling</h3>
+      <p>For the most accurate FFT results (especially with a rectangular window), the input frequency should satisfy:</p>
+      <div class="formula-block">
+        f<sub>in</sub> = (M / N) &middot; f<sub>s</sub>
+      </div>
+      <p>where M is an integer (number of cycles) and N is the FFT length, with M and N coprime. When coherent sampling is not possible, use a window function (Hann, Blackman, etc.) to reduce spectral leakage.</p>
+    </div>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="extending">
+    <h2>Extending the Toolbox</h2>
+
+    <h3>Adding a New Analysis Module</h3>
+    <ol class="steps">
+      <li>
+        <strong>Create the analysis function</strong> in <code>analysis/my_analysis.py</code>:
+        <pre><code>from core.data_model import DataSet, AnalysisResult
+
+def analyze_my_thing(dataset: DataSet, **params) -> AnalysisResult:
+    # Your computation here
+    return AnalysisResult(
+        name="My Analysis",
+        metrics={"metric1": value1, "metric2": value2},
+        plots_data={"x": x_data, "y": y_data},
+        formulas={"metric1": "formula explanation"},
+    )</code></pre>
+      </li>
+      <li>
+        <strong>Create the GUI tab</strong> in <code>gui/tabs/my_analysis_tab.py</code>, following the existing pattern:
+        <ul>
+          <li>Left panel: dataset combo + parameters + "Analyze" button</li>
+          <li>Centre: <code>PlotWidget</code> for results</li>
+          <li>Right panel: metrics display</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Register the tab</strong> in <code>gui/main_window.py</code> — add it to the <code>_tabs</code> list.
+      </li>
+    </ol>
+
+    <h3>GUI ↔ Analysis Wiring</h3>
+    <pre><code>User clicks "Analyze"
+  → Tab reads GUI parameters
+  → Tab gets DataSet from parent.datasets[name]
+  → Tab calls analysis function (pure computation, no GUI)
+  → Analysis returns AnalysisResult
+  → Tab plots results on PlotWidget
+  → Tab displays metrics in right panel
+  → Tab logs to parent.log()</code></pre>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────── -->
+  <section id="keyboard">
+    <h2>Image Viewer Controls</h2>
+    <p>Click any figure in this documentation to open the interactive viewer.</p>
+    <table>
+      <tr><th>Action</th><th>Control</th></tr>
+      <tr><td>Open image</td><td>Click on any figure</td></tr>
+      <tr><td>Zoom in</td><td>Scroll up / <code>+</code> key / button</td></tr>
+      <tr><td>Zoom out</td><td>Scroll down / <code>-</code> key / button</td></tr>
+      <tr><td>Pan</td><td>Click and drag / arrow keys</td></tr>
+      <tr><td>Reset zoom</td><td><code>0</code> key / Fit button</td></tr>
+      <tr><td>100% zoom</td><td>Double-click / Reset button</td></tr>
+      <tr><td>Close</td><td><code>Esc</code> key / &times; button / click background</td></tr>
+      <tr><td>Touch devices</td><td>Pinch to zoom, one finger to pan</td></tr>
+    </table>
+  </section>
+
+</div><!-- .main-content -->
+
+<!-- ============================================================
+     Zoom Overlay (lightbox)
+     ============================================================ -->
+<div class="zoom-overlay" id="zoom-overlay">
+  <button class="zoom-close" id="zoom-btn-close" title="Close (Esc)">&times;</button>
+  <div class="zoom-info" id="zoom-info">100 %</div>
+  <div class="zoom-img-wrapper" id="zoom-img-wrapper">
+    <img id="zoom-img" src="" alt="Zoomed image">
+  </div>
+  <div class="zoom-controls">
+    <button id="zoom-btn-out" title="Zoom Out (-)">&#x2212; Zoom Out</button>
+    <button id="zoom-btn-in" title="Zoom In (+)">+ Zoom In</button>
+    <button id="zoom-btn-reset" title="100% (0)">100%</button>
+    <button id="zoom-btn-fit" title="Fit to Screen">Fit</button>
+  </div>
+</div>
+
+<!-- Back to top -->
+<a href="#top" class="back-to-top" id="back-to-top">&uarr;</a>
+
+<!-- ============================================================
+     Scripts
+     ============================================================ -->
+<script src="js/zoom.js"></script>
+<script>
+// Sidebar active link tracking
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".sidebar nav a");
+
+function updateActiveLink() {
+  let current = "";
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+  });
+}
+window.addEventListener("scroll", updateActiveLink);
+updateActiveLink();
+
+// Back-to-top button visibility
+const btn = document.getElementById("back-to-top");
+window.addEventListener("scroll", () => {
+  btn.classList.toggle("visible", window.scrollY > 400);
+});
+</script>
+
+</body>
+</html>

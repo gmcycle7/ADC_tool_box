@@ -1,0 +1,260 @@
+/* ============================================================
+   ADC/DAC Analysis Toolbox - Documentation Stylesheet
+   ============================================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:    #1a5276;
+  --primary-lt: #2980b9;
+  --accent:     #e67e22;
+  --success:    #27ae60;
+  --danger:     #c0392b;
+  --bg:         #f8f9fa;
+  --bg-card:    #ffffff;
+  --text:       #2c3e50;
+  --text-light: #7f8c8d;
+  --border:     #dee2e6;
+  --code-bg:    #f0f3f5;
+  --sidebar-w:  260px;
+  --header-h:   60px;
+}
+
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  font-family: "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+/* --- Layout: sidebar + main --- */
+.page-wrapper { display: flex; min-height: 100vh; }
+
+/* --- Sidebar / TOC --- */
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w); height: 100vh;
+  background: var(--primary);
+  color: #ecf0f1;
+  overflow-y: auto;
+  z-index: 100;
+  padding: 20px 0;
+}
+.sidebar-title {
+  font-size: 1.05rem; font-weight: 700;
+  padding: 0 20px 16px; border-bottom: 1px solid rgba(255,255,255,.15);
+  margin-bottom: 12px; line-height: 1.4;
+}
+.sidebar-title small { display: block; font-weight: 400; font-size: .75rem; opacity: .7; }
+.sidebar nav a {
+  display: block; padding: 6px 20px; color: #bdc3c7;
+  text-decoration: none; font-size: .88rem; transition: .15s;
+}
+.sidebar nav a:hover,
+.sidebar nav a.active { color: #fff; background: rgba(255,255,255,.1); }
+.sidebar nav a.sub { padding-left: 38px; font-size: .82rem; }
+
+/* --- Main Content --- */
+.main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1; padding: 32px 48px 80px;
+  max-width: 1100px;
+}
+
+/* --- Header banner --- */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-lt) 100%);
+  color: #fff; border-radius: 12px;
+  padding: 40px 44px; margin-bottom: 36px;
+}
+.hero h1 { font-size: 2rem; margin-bottom: 8px; }
+.hero p  { font-size: 1.05rem; opacity: .9; }
+
+/* --- Sections --- */
+section { margin-bottom: 48px; }
+h2 {
+  font-size: 1.5rem; color: var(--primary);
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 6px; margin-bottom: 20px;
+}
+h3 { font-size: 1.15rem; color: var(--primary-lt); margin: 24px 0 12px; }
+h4 { font-size: 1rem; margin: 16px 0 8px; }
+
+p  { margin-bottom: 12px; }
+ul, ol { margin: 8px 0 16px 24px; }
+li { margin-bottom: 4px; }
+
+/* --- Cards --- */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 24px; margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.card h3 { margin-top: 0; }
+
+/* --- Tables --- */
+table {
+  width: 100%; border-collapse: collapse; margin: 16px 0;
+  font-size: .92rem;
+}
+th, td { padding: 10px 14px; border: 1px solid var(--border); text-align: left; }
+th { background: var(--primary); color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f4f6f7; }
+
+/* --- Code --- */
+code {
+  background: var(--code-bg); padding: 2px 6px; border-radius: 3px;
+  font-family: "Cascadia Code", "Consolas", monospace; font-size: .88em;
+}
+pre {
+  background: #1e293b; color: #e2e8f0;
+  padding: 18px 22px; border-radius: 8px;
+  overflow-x: auto; margin: 12px 0 20px; line-height: 1.55;
+}
+pre code { background: none; padding: 0; color: inherit; }
+
+/* --- Formula blocks --- */
+.formula-block {
+  background: #fef9e7; border-left: 4px solid var(--accent);
+  padding: 14px 20px; margin: 12px 0 20px;
+  border-radius: 0 6px 6px 0; font-family: "Cascadia Code", monospace;
+  font-size: .92rem; line-height: 1.8;
+}
+
+/* --- Metric badges --- */
+.metric-badge {
+  display: inline-block; background: var(--primary);
+  color: #fff; padding: 3px 12px; border-radius: 20px;
+  font-size: .82rem; font-weight: 600; margin: 2px 4px;
+}
+
+/* --- Feature grid --- */
+.feature-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px; margin: 16px 0;
+}
+.feature-item {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 18px;
+  transition: .2s;
+}
+.feature-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,.08); transform: translateY(-1px); }
+.feature-item h4 { color: var(--primary); margin: 0 0 6px; }
+.feature-item p  { font-size: .9rem; color: var(--text-light); margin: 0; }
+
+/* --- Figures (zoomable) --- */
+.figure-container {
+  margin: 20px 0; text-align: center;
+}
+.figure-container img {
+  max-width: 100%; height: auto;
+  border: 1px solid var(--border); border-radius: 8px;
+  cursor: zoom-in; transition: box-shadow .2s;
+}
+.figure-container img:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,.15);
+}
+.figure-caption {
+  font-size: .88rem; color: var(--text-light);
+  margin-top: 8px; font-style: italic;
+}
+
+/* --- Zoom Modal / Lightbox --- */
+.zoom-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.88); z-index: 9999;
+  cursor: grab; overflow: hidden;
+}
+.zoom-overlay.active { display: flex; align-items: center; justify-content: center; }
+.zoom-overlay.dragging { cursor: grabbing; }
+
+.zoom-img-wrapper {
+  position: relative;
+  transform-origin: center center;
+  transition: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.zoom-img-wrapper img {
+  display: block; max-width: none; max-height: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.zoom-controls {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 10000;
+}
+.zoom-controls button {
+  background: rgba(255,255,255,.15); color: #fff;
+  border: 1px solid rgba(255,255,255,.3);
+  padding: 8px 18px; border-radius: 6px;
+  font-size: .92rem; cursor: pointer; backdrop-filter: blur(8px);
+  transition: .15s;
+}
+.zoom-controls button:hover { background: rgba(255,255,255,.3); }
+
+.zoom-info {
+  position: fixed; top: 20px; right: 24px;
+  color: rgba(255,255,255,.7); font-size: .85rem; z-index: 10000;
+}
+.zoom-close {
+  position: fixed; top: 16px; left: 24px;
+  color: #fff; font-size: 2rem; cursor: pointer; z-index: 10000;
+  opacity: .7; transition: .15s; background: none; border: none;
+  font-family: inherit;
+}
+.zoom-close:hover { opacity: 1; }
+
+/* --- Steps --- */
+.steps { counter-reset: step; list-style: none; padding-left: 0; }
+.steps li {
+  counter-increment: step;
+  padding-left: 48px; position: relative; margin-bottom: 16px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .9rem;
+}
+
+/* --- Tip / Warning / Note boxes --- */
+.callout {
+  padding: 14px 20px; border-radius: 6px;
+  margin: 16px 0; font-size: .93rem;
+}
+.callout-info    { background: #eaf2f8; border-left: 4px solid var(--primary-lt); }
+.callout-warning { background: #fef9e7; border-left: 4px solid var(--accent); }
+.callout-success { background: #eafaf1; border-left: 4px solid var(--success); }
+.callout-danger  { background: #fdedec; border-left: 4px solid var(--danger); }
+.callout strong  { display: block; margin-bottom: 4px; }
+
+/* --- Back to top --- */
+.back-to-top {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--primary); color: #fff;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  opacity: 0; transition: .3s; z-index: 50;
+}
+.back-to-top.visible { opacity: 1; }
+
+/* --- Print --- */
+@media print {
+  .sidebar, .back-to-top, .zoom-overlay, .zoom-controls { display: none !important; }
+  .main-content { margin-left: 0; padding: 0; }
+  .figure-container img { max-width: 100%; }
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main-content { margin-left: 0; padding: 20px; }
+}

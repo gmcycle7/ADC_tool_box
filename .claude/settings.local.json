@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"C:/Users/nxgs/claude_code/ADC_tool_box/\"*.py)",
+      "Bash(python -c \"import ast; [ast.parse\\(open\\(f\\).read\\(\\)\\) for f in [''analysis/dac_analysis.py'', ''analysis/noise_analysis.py'', ''analysis/jitter_analysis.py'', ''analysis/curve_fitting.py'', ''analysis/preprocessing.py'']]; print\\(''All files parse OK''\\)\")",
+      "Bash(python -c \"import numpy; print\\(numpy.__version__\\)\")",
+      "Bash(python -c \":*)",
+      "Bash(python -c \"import ast; ast.parse\\(open\\(''gui/tabs/curve_fit_tab.py''\\).read\\(\\)\\); print\\(''curve_fit_tab.py: OK''\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\(''gui/tabs/preprocess_tab.py''\\).read\\(\\)\\); print\\(''preprocess_tab.py: OK''\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\(''gui/tabs/report_tab.py''\\).read\\(\\)\\); print\\(''report_tab.py: OK''\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\(''gui/tabs/__init__.py''\\).read\\(\\)\\); print\\(''__init__.py: OK''\\)\")",
+      "Bash(python -c \"import py_compile; py_compile.compile\\(''gui/tabs/home_tab.py'', doraise=True\\); print\\(''home_tab.py OK''\\)\")",
+      "Bash(python -c \"import py_compile; py_compile.compile\\(''gui/tabs/import_tab.py'', doraise=True\\); print\\(''import_tab.py OK''\\)\")",
+      "Bash(python -c \"import py_compile; py_compile.compile\\(''gui/tabs/time_domain_tab.py'', doraise=True\\); print\\(''time_domain_tab.py OK''\\)\")",
+      "Bash(python -c \"import py_compile; py_compile.compile\\(''gui/tabs/fft_tab.py'', doraise=True\\); print\\(''fft_tab.py OK''\\)\")",
+      "Bash(python -c \"import py_compile; py_compile.compile\\(''gui/tabs/__init__.py'', doraise=True\\); print\\(''__init__.py OK''\\)\")",
+      "Bash(xargs wc:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(ls:*)",
+      "Bash(gh auth:*)",
+      "Bash(git:*)",
+      "Bash(where gh:*)"
+    ]
+  }
+}
